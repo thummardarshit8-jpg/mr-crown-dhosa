@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr Crown Fancy Dosa - Best Dosa Restaurant</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; color: #333; }
+        header { background: #ff5722; color: white; text-align: center; padding: 20px; }
+        .section { padding: 20px; margin: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .menu-item { border: 1px solid #ddd; padding: 15px; margin: 10px; display: inline-block; width: 250px; text-align: center; }
+        .menu-item img { width: 100%; height: 150px; object-fit: cover; }
+        iframe { width: 100%; height: 300px; border: none; }
+        form { display: flex; flex-direction: column; max-width: 400px; }
+        input, textarea, button { margin: 10px 0; padding: 10px; }
+        button { background: #ff5722; color: white; border: none; cursor: pointer; }
+        button:hover { background: #e64a19; }
+        footer { text-align: center; padding: 10px; background: #333; color: white; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Mr Crown Fancy Dosa</h1>
+        <p>स्वादिष्ट डोसा और दक्षिण भारतीय व्यंजन – आपके लिए!</p>
+    </header>
+    
+    <div class="section">
+        <h2>हमारे बारे में</h2>
+        <p>Mr Crown Fancy Dosa में हम ताजा और स्वादिष्ट डोसा सर्व करते हैं। हमारे पास प्लेन डोसा से लेकर स्पेशल फैंसी डोसा तक सब कुछ है। आएं और टेस्ट करें!</p>
+        <img src="https://via.placeholder.com/400x200?text=Restaurant+Image" alt="Restaurant" style="width:100%; max-width:400px;">
+    </div>
+    
+    <div class="section">
+        <h2>हमारा मेनू</h2>
+        <div>
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/250x150?text=Plain+Dosa" alt="Plain Dosa">
+                <h3>प्लेन डोसा</h3>
+                <p>₹50 – ताजा और क्रिस्पी</p>
+                <button onclick="addToOrder('Plain Dosa', 50)">ऑर्डर करें</button>
+            </div>
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/250x150?text=Masala+Dosa" alt="Masala Dosa">
+                <h3>मसाला डोसा</h3>
+                <p>₹80 – आलू भरी हुई</p>
+                <button onclick="addToOrder('Masala Dosa', 80)">ऑर्डर करें</button>
+            </div>
+            <div class="menu-item">
+                <img src="https://via.placeholder.com/250x150?text=Fancy+Dosa" alt="Fancy Dosa">
+                <h3>फैंसी डोसा</h3>
+                <p>₹100 – स्पेशल टॉपिंग्स के साथ</p>
+                <button onclick="addToOrder('Fancy Dosa', 100)">ऑर्डर करें</button>
+            </div>
+            <!-- और आइटम्स ऐड करें -->
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>हमारा लोकेशन</h2>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.835434509374!2d144.9537353153166!3d-37.816279742021665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642af0f11fd81%3A0xf577d1b6e6b0b!2sFederation%20Square!5e0!3m2!1sen!2sau!4v1611812345678!5m2!1sen!2sau"></iframe> <!-- अगर आपका Maps लिंक है, तो एम्बेड कोड डालें -->
+        <p>एड्रेस: [रियल एड्रेस डालें, e.g., 123 Main Road, City] | टाइमिंग: रोज सुबह 8AM से रात 10PM | फोन: [फोन नंबर]</p>
+    </div>
+    
+    <div class="section">
+        <h2>कंटैक्ट करें या ऑर्डर करें</h2>
+        <form id="orderForm">
+            <input type="text" placeholder="आपका नाम" required>
+            <input type="tel" placeholder="फोन नंबर" required>
+            <textarea placeholder="ऑर्डर डिटेल्स (e.g., 2 Masala Dosa)" required></textarea>
+            <button type="submit">सबमिट करें</button>
+        </form>
+        <p>हम WhatsApp पर भी ऑर्डर लेते हैं: [WhatsApp नंबर]</p>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Mr Crown Fancy Dosa. सभी अधिकार सुरक्षित।</p>
+    </footer>
+    
+    <script>
+        let orderList = [];
+        function addToOrder(item, price) {
+            orderList.push({item, price});
+            alert(`${item} आपके ऑर्डर में ऐड हो गया! टोटल: ₹${orderList.reduce((sum, o) => sum + o.price, 0)}`);
+        }
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('धन्यवाद! हम जल्दी संपर्क करेंगे।');
+            orderList = []; // रीसेट
+        });
+    </script>
+</body>
+</html>
